@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Салон красоты «Эклипс» | Косметология, парикмахерские услуги, маникюр</title>
+<link rel="stylesheet" href="eklips.css">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+<!-- Кнопка переключения темы -->
+<button class="theme-toggle" id="themeToggle" aria-label="Переключить тему">
+    <i class="fas fa-moon"></i>
+    <span class="theme-toggle__text">Темная тема</span>
+</button>
+
+<!-- Header -->
+<header class="header">
+<div class="container">
+<div class="header__inner">
+<div class="logo">
+<a href="#top" class="logo__link">Эклипс</a> <!-- Добавляем якорь -->
+</div>
+<nav class="nav">
+<ul class="nav__list">
+<li class="nav__item"><a href="#services" class="nav__link">Услуги</a></li>
+<li class="nav__item"><a href="#masters" class="nav__link">Мастера</a></li>
+<li class="nav__item"><a href="#gallery" class="nav__link">Галерея</a></li>
+<li class="nav__item"><a href="#prices" class="nav__link">Цены</a></li>
+<li class="nav__item"><a href="#contacts" class="nav__link">Контакты</a></li>
+<li class="nav__item"><a href="#reviews" class="nav__link">Отзывы</a></li>
+</ul>
+</nav>
+<div class="header__contacts">
+<a href="tel:+79991234567" class="phone">+7 (999) 123-45-67</a>
+<button class="btn btn--primary" id="openModalBtn">Записаться</button>
+</div>
+</div>
+</div>
+</header>
+
+<!-- Главный якорь для возврата в начало -->
+<div id="top"></div>
+
+<!-- Hero Section -->
+<section class="hero">
+<div class="container">
+<div class="hero__content">
+<h1 class="hero__title">Салон красоты «Эклипс»</h1>
+<p class="hero__subtitle">Идеальная красота начинается здесь</p>
+<div class="hero__buttons">
+<button class="btn btn--large" id="openModalBtnHero">Записаться онлайн</button>
+<a href="#services" class="btn btn--outline">Наши услуги</a> <!-- Меняем на ссылку -->
+</div>
+</div>
+</div>
+</section>
+
+<!-- Модальное окно для записи -->
+<div class="modal-overlay" id="modalOverlay">
+<div class="modal">
+<button class="modal__close" id="closeModalBtn" aria-label="Закрыть">
+    <i class="fas fa-times"></i>
+</button>
+<h2 class="modal__title">Онлайн-запись</h2>
+<p class="modal__subtitle">Заполните форму и мы свяжемся с вами для подтверждения</p>
+<form id="bookingForm" class="booking-form">
+<div class="form-group">
+<label for="clientName" class="form-label">Имя клиента </label>
+<input type="text" id="clientName" class="form-input" placeholder="Введите ваше имя" required>
+</div>
+<div class="form-group">
+<label for="clientPhone" class="form-label">Телефон </label>
+<input type="tel" id="clientPhone" class="form-input" placeholder="+7 (999) 123-45-67" required>
+</div>
+<div class="form-group">
+<label for="service" class="form-label">Услуга </label>
+<select id="service" class="form-select" required>
+<option value="" disabled selected>Выберите услугу</option>
+<option value="haircut">Парикмахерские услуги</option>
+<option value="nails">Ногтевой сервис</option>
+<option value="cosmetology">Косметология</option>
+<option value="epilation">Эпиляция</option>
+<option value="makeup">Визаж</option>
+<option value="spa">SPA-процедуры</option>
+</select>
+</div>
+<div class="form-group">
+<label for="date" class="form-label">Дата </label>
+<input type="date" id="date" class="form-input" required>
+</div>
+<div class="form-group">
+<label for="time" class="form-label">Время </label>
+<input type="time" id="time" class="form-input" required>
+</div>
+<div class="form-group">
+<label for="master" class="form-label">Мастер</label>
+<select id="master" class="form-select">
+<option value="" selected>Любой мастер</option>
+<option value="anna">Анна (Топ-стилист)</option>
+<option value="maria">Мария (Косметолог-эстетист)</option>
+<option value="elena">Елена (Мастер ногтевого сервиса)</option>
+<option value="olga">Ольга (Визажист)</option>
+</select>
+</div>
+<div class="form-group">
+<label for="comment" class="form-label">Комментарий (необязательно)</label>
+<textarea id="comment" class="form-textarea" placeholder="Ваши пожелания..." rows="3"></textarea>
+</div>
+<button type="submit" class="btn btn--large btn--submit">Отправить заявку</button>
+</form>
+</div>
+</div>
+
+<!-- Уведомление об успехе -->
+<div class="notification" id="successNotification">
+<div class="notification__content">
+<i class="fas fa-check-circle notification__icon"></i>
+<div class="notification__text">
+<h3>Успех!</h3>
+<p>Заявка отправлена. Мы свяжемся с вами в ближайшее время.</p>
+</div>
+</div>
+<button class="notification__close" id="closeNotificationBtn">
+<i class="fas fa-times"></i>
+</button>
+</div>
+
+<!-- Остальной код остается без изменений -->
+<!-- Services -->
+<section id="services" class="services">
+<div class="container">
+<h2 class="section-title">Наши услуги</h2>
+<div class="services__grid">
+<div class="service-card">
+<div class="service-card__icon">💇‍♀️</div>
+<h3 class="service-card__title">Парикмахерские услуги</h3>
+<p class="service-card__desc">Стрижки, окрашивание, укладки, лечение волос</p>
+</div>
+<div class="service-card">
+<div class="service-card__icon">💅</div>
+<h3 class="service-card__title">Ногтевой сервис</h3>
+<p class="service-card__desc">Маникюр, педикюр, наращивание, дизайн</p>
+</div>
+<div class="service-card">
+<div class="service-card__icon">✨</div>
+<h3 class="service-card__title">Косметология</h3>
+<p class="service-card__desc">Уходовые процедуры, чистка, омоложение</p>
+</div>
+<div class="service-card">
+<div class="service-card__icon">🪒</div>
+<h3 class="service-card__title">Эпиляция</h3>
+<p class="service-card__desc">Восковая, шугаринг, лазерная эпиляция</p>
+</div>
+<div class="service-card">
+<div class="service-card__icon">🎨</div>
+<h3 class="service-card__title">Визаж</h3>
+<p class="service-card__desc">Дневной, вечерний, свадебный макияж</p>
+</div>
+<div class="service-card">
+<div class="service-card__icon">🧖‍♀️</div>
+<h3 class="service-card__title">SPA-процедуры</h3>
+<p class="service-card__desc">Массажи, обертывания, релаксация</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Masters -->
+<section id="masters" class="masters">
+<div class="container">
+<h2 class="section-title">Наши мастера</h2>
+<div class="masters__grid">
+<div class="master-card">
+<div class="master-card__photo">
+<img src="C:\Users\Anna\Desktop\раб.jpg" alt="Анна">
+</div>
+<h3 class="master-card__name">Анна</h3>
+<p class="master-card__spec">Топ-стилист</p>
+<p class="master-card__exp">Опыт: 8 лет</p>
+</div>
+<div class="master-card">
+<div class="master-card__photo">
+<img src="C:\Users\Anna\Desktop\раб4.webp" alt="Мария">
+</div>
+<h3 class="master-card__name">Мария</h3>
+<p class="master-card__spec">Косметолог-эстетист</p>
+<p class="master-card__exp">Опыт: 6 лет</p>
+</div>
+<div class="master-card">
+<div class="master-card__photo">
+<img src="C:\Users\Anna\Desktop\раб2.webp" alt="Елена">
+</div>
+<h3 class="master-card__name">Елена</h3>
+<p class="master-card__spec">Мастер ногтевого сервиса</p>
+<p class="master-card__exp">Опыт: 5 лет</p>
+</div>
+<div class="master-card">
+<div class="master-card__photo">
+<img src="C:\Users\Anna\Desktop\раб3.webp" alt="Ольга">
+</div>
+<h3 class="master-card__name">Ольга</h3>
+<p class="master-card__spec">Визажист</p>
+<p class="master-card__exp">Опыт: 7 лет</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Gallery -->
+<section id="gallery" class="gallery">
+<div class="container">
+<h2 class="section-title">Наши работы</h2>
+<div class="gallery__grid">
+<div class="gallery-item">
+<img src="C:\Users\Anna\Desktop\парик.jpg" alt="Работа 1">
+</div>
+<div class="gallery-item">
+<img src="C:\Users\Anna\Desktop\f23b63ba9a5ae4c67f98f79f37a07875.jpg" alt="Работа 2">
+</div>
+<div class="gallery-item">
+<img src="C:\Users\Anna\Desktop\косметqjaumenuezqnb69lw10g55g0e1i2xnh0.jpg" alt="Работа 3">
+</div>
+<div class="gallery-item">
+<img src="C:\Users\Anna\Desktop\1280.jpg" alt="Работа 4">
+</div>
+<div class="gallery-item">
+<img src="C:\Users\Anna\Desktop\shutterstock_1805797540.jpg" alt="Работа 5">
+</div>
+<div class="gallery-item">
+<img src="C:\Users\Anna\Desktop\3.jpg" alt="Работа 6">
+</div>
+</div>
+</div>
+</section>
+
+<!-- Prices -->
+<section id="prices" class="prices">
+<div class="container">
+<h2 class="section-title">Цены</h2>
+<div class="prices__tables">
+<!-- Парикмахерские услуги -->
+<div class="price-table">
+<h3 class="price-table__title">Парикмахерские услуги</h3>
+<div class="price-item">
+<span class="price-item__name">Женская стрижка</span>
+<span class="price-item__price">1500 ₽</span>
+</div>
+<div class="price-item">
+<span class="price-item__name">Мужская стрижка</span>
+<span class="price-item__price">800 ₽</span>
+</div>
+<div class="price-item">
+<span class="price-item__name">Окрашивание</span>
+<span class="price-item__price">от 2500 ₽</span>
+</div>
+<div class="price-item">
+<span class="price-item__name">Укладка</span>
+<span class="price-item__price">1000 ₽</span>
+</div>
+<div class="price-item">
+<span class="price-item__name">Лечение волос</span>
+<span class="price-item__price">1800 ₽</span>
+</div>
+</div>
+
+<!-- Ногтевой сервис -->
+<div class="price-table">
+<h3 class="price-table__title">Ногтевой сервис</h3>
+<div class="price-item">
+<span class="price-item__name">Маникюр</span>
+<span class="price-item__price">1200 ₽</span>
+</div>
+<div class="price-item">
+<span class="price-item__name">Педикюр</span>
+<span class="price-item__price">1500 ₽</span>
+</div>
+<div class="price-item">
+<span class="price-item__name">Покрытие гель-лак</span>
+<span class="price-item__price">800 ₽</span>
+</div>
+<div class="price-item">
+<span class="price-item__name">Наращивание</span>
+<span class="price-item__price">2500 ₽</span>
+</div>
+<div class="price-item">
+<span class="price-item__name">Дизайн ногтей</span>
+<span class="price-item__price">от 300 ₽</span>
+</div>
+</div>
+
+<!-- Косметология -->
+<div class="price-table">
+<h3 class="price-table__title">Косметология</h3>
+<div class="price-item">
+<span class="price-item__name">Чистка лица</span>
+<span class="price-item__price">2000 ₽</span>
+</div>
+<div class="price-item">
+<span class="price-item__name">Уходовая процедура</span>
+<span class="price-item__price">3000 ₽</span>
+</div>
+<div class="price-item">
+<span class="price-item__name">Массаж лица</span>
+<span class="price-item__price">1500 ₽</span>
+</div>
+<div class="price-item">
+<span class="price-item__name">Пилинг</span>
+<span class="price-item__price">1800 ₽</span>
+</div>
+<div class="price-item">
+<span class="price-item__name">Омолаживающая процедура</span>
+<span class="price-item__price">3500 ₽</span>
+</div>
+</div>
+
+<!-- Эпиляция -->
+<div class="price-table">
+<h3 class="price-table__title">Эпиляция</h3>
+<div class="price-item">
+<span class="price-item__name">Восковая эпиляция (ноги)</span>
+<span class="price-item__price">1200 ₽</span>
+</div>
+<div class="price-item">
+<span class="price-item__name">Восковая эпиляция (бикини)</span>
+<span class="price-item__price">1000 ₽</span>
+</div>
+<div class="price-item">
+<span class="price-item__name">Шугаринг (ноги)</span>
+<span class="price-item__price">1500 ₽</span>
+</div>
+<div class="price-item">
+<span class="price-item__name">Шугаринг (подмышки)</span>
+<span class="price-item__price">600 ₽</span>
+</div>
+<div class="price-item">
+<span class="price-item__name">Лазерная эпиляция (зона)</span>
+<span class="price-item__price">от 2000 ₽</span>
+</div>
+</div>
+
+<!-- Визаж -->
+<div class="price-table">
+<h3 class="price-table__title">Визаж</h3>
+<div class="price-item">
+<span class="price-item__name">Дневной макияж</span>
+<span class="price-item__price">1500 ₽</span>
+</div>
+<div class="price-item">
+<span class="price-item__name">Вечерний макияж</span>
+<span class="price-item__price">2000 ₽</span>
+</div>
+<div class="price-item">
+<span class="price-item__name">Свадебный макияж</span>
+<span class="price-item__price">3000 ₽</span>
+</div>
+<div class="price-item">
+<span class="price-item__name">Макияж для фотосессии</span>
+<span class="price-item__price">2500 ₽</span>
+</div>
+<div class="price-item">
+<span class="price-item__name">Обучение макияжу</span>
+<span class="price-item__price">3500 ₽</span>
+</div>
+</div>
+
+<!-- SPA-процедуры -->
+<div class="price-table">
+<h3 class="price-table__title">SPA-процедуры</h3>
+<div class="price-item">
+<span class="price-item__name">Общий массаж (60 мин)</span>
+<span class="price-item__price">2500 ₽</span>
+</div>
+<div class="price-item">
+<span class="price-item__name">Антицеллюлитный массаж</span>
+<span class="price-item__price">2000 ₽</span>
+</div>
+<div class="price-item">
+<span class="price-item__name">Обертывание (шоколадное)</span>
+<span class="price-item__price">1800 ₽</span>
+</div>
+<div class="price-item">
+<span class="price-item__name">Обертывание (водорослевое)</span>
+<span class="price-item__price">2200 ₽</span>
+</div>
+<div class="price-item">
+<span class="price-item__name">SPA-ритуал (комплекс)</span>
+<span class="price-item__price">4500 ₽</span>
+</div>
+</div>
+</div>
+<!-- Кнопка "Показать все цены" (опционально) -->
+<div class="prices__more">
+    <button class="btn btn--outline" id="showAllPrices">
+        <i class="fas fa-chevron-down"></i>
+        Показать все цены
+        <i class="fas fa-chevron-down"></i>
+    </button>
+</div>
+</div>
+</section>
+
+<!-- Contacts -->
+<section id="contacts" class="contacts">
+<div class="container">
+<div class="contacts__inner">
+<div class="contacts__info">
+<h2 class="section-title">Контакты</h2>
+<div class="contact-item">
+<h3 class="contact-item__title">Адрес</h3>
+<p class="contact-item__text">г. Москва, ул. Тверская, д. 10</p>
+</div>
+<div class="contact-item">
+<h3 class="contact-item__title">Телефон</h3>
+<a href="tel:+79991234567" class="contact-item__text">+7 (999) 123-45-67</a>
+</div>
+<div class="contact-item">
+<h3 class="contact-item__title">Время работы</h3>
+<p class="contact-item__text">Пн-Пт: 9:00-21:00<br>Сб-Вс: 10:00-20:00</p>
+</div>
+<div class="contact-item">
+<h3 class="contact-item__title">Социальные сети</h3>
+<div class="social-links">
+<a href="#" class="social-link">Instagram</a>
+<a href="#" class="social-link">VK</a>
+<a href="#" class="social-link">WhatsApp</a>
+</div>
+</div>
+</div>
+<div class="contacts__map">
+<div class="map-placeholder">
+<img src="C:\Users\Anna\Desktop\2025-12-16_16-50-01.png" 
+     alt="Карта расположения салона красоты Эклипс" 
+     style="width: 100%; height: 100%; object-fit: cover; border-radius: 15px;">
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Reviews Section -->
+<section id="reviews" class="reviews">
+    <div class="container">
+        <h2 class="section-title">Отзывы наших клиентов</h2>
+        
+        <!-- Существующие отзывы -->
+        <div class="reviews__grid" id="reviewsGrid">
+            <div class="review-card">
+                <div class="review-card__header">
+                    <div class="review-card__avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="review-card__info">
+                        <h4 class="review-card__name">Екатерина Смирнова</h4>
+                        <div class="review-card__rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <span class="review-card__date">15.12.2025</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="review-card__content">
+                    <p>Прекрасный салон! Делала стрижку у Анны - мастер от Бога! Учла все пожелания, сделала именно то, что хотела. Персонал вежливый, атмосфера уютная. Обязательно вернусь!</p>
+                </div>
+                <div class="review-card__service">
+                    <i class="fas fa-cut"></i> Парикмахерские услуги
+                </div>
+            </div>
+            
+            <div class="review-card">
+                <div class="review-card__header">
+                    <div class="review-card__avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="review-card__info">
+                        <h4 class="review-card__name">Марина Иванова</h4>
+                        <div class="review-card__rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            <span class="review-card__date">10.11.2025</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="review-card__content">
+                    <p>Очень довольна косметологическими процедурами у Марии. Кожа стала чище и свежее. Мастер подробно объяснила все этапы ухода. Рекомендую!</p>
+                </div>
+                <div class="review-card__service">
+                    <i class="fas fa-spa"></i> Косметология
+                </div>
+            </div>
+            
+            <div class="review-card">
+                <div class="review-card__header">
+                    <div class="review-card__avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="review-card__info">
+                        <h4 class="review-card__name">Александра Петрова</h4>
+                        <div class="review-card__rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <span class="review-card__date">05.12.2025</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="review-card__content">
+                    <p>Делала свадебный макияж у Ольги. Выглядела невероятно! Макияж держался весь день, фотографии получились волшебные. Спасибо за профессиональную работу!</p>
+                </div>
+                <div class="review-card__service">
+                    <i class="fas fa-paint-brush"></i> Визаж
+                </div>
+            </div>
+        </div>
+        
+        <!-- Форма добавления отзыва -->
+        <div class="add-review">
+            <h3 class="add-review__title">Оставьте свой отзыв</h3>
+            <p class="add-review__subtitle">Поделитесь вашими впечатлениями о нашем салоне</p>
+            
+            <form id="reviewForm" class="review-form">
+                <div class="review-form__row">
+                    <div class="form-group">
+                        <label for="reviewName" class="form-label">Ваше имя </label>
+                        <input type="text" id="reviewName" class="form-input" placeholder="Введите ваше имя" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="reviewService" class="form-label">Услуга </label>
+                        <select id="reviewService" class="form-select" required>
+                            <option value="" disabled selected>Выберите услугу</option>
+                            <option value="Парикмахерские услуги">Парикмахерские услуги</option>
+                            <option value="Ногтевой сервис">Ногтевой сервис</option>
+                            <option value="Косметология">Косметология</option>
+                            <option value="Эпиляция">Эпиляция</option>
+                            <option value="Визаж">Визаж</option>
+                            <option value="SPA-процедуры">SPA-процедуры</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Оценка </label>
+                    <div class="rating-stars">
+                        <input type="radio" id="star5" name="rating" value="5">
+                        <label for="star5" title="Отлично">
+                            <i class="far fa-star"></i>
+                        </label>
+                        <input type="radio" id="star4" name="rating" value="4">
+                        <label for="star4" title="Хорошо">
+                            <i class="far fa-star"></i>
+                        </label>
+                        <input type="radio" id="star3" name="rating" value="3">
+                        <label for="star3" title="Удовлетворительно">
+                            <i class="far fa-star"></i>
+                        </label>
+                        <input type="radio" id="star2" name="rating" value="2">
+                        <label for="star2" title="Плохо">
+                            <i class="far fa-star"></i>
+                        </label>
+                        <input type="radio" id="star1" name="rating" value="1">
+                        <label for="star1" title="Ужасно">
+                            <i class="far fa-star"></i>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="reviewText" class="form-label">Текст отзыва </label>
+                    <textarea id="reviewText" class="form-textarea" placeholder="Расскажите о вашем опыте..." rows="4" required></textarea>
+                </div>
+                
+                <div class="review-form__footer">
+                    <button type="submit" class="btn btn--primary">
+                         Опубликовать отзыв
+                    </button>
+                    <p class="review-form__note">Ваш отзыв будет опубликован после проверки модератором</p>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+<!-- Footer -->
+<footer class="footer">
+<div class="container">
+<div class="footer__inner">
+<div class="footer__copyright">
+© 2025 Салон красоты «Эклипс». Все права защищены.
+</div>
+<div class="footer__links">
+<a href="#" class="footer-link">Политика конфиденциальности</a>
+</div>
+</div>
+</div>
+</footer>
+
+<!-- Кнопка "Наверх" для удобства -->
+ 
+<button class="scroll-to-top" id="scrollToTopBtn" aria-label="Наверх">
+    <i class="fas fa-chevron-up"></i>
+</button>
+
+<script src="eklips.js"></script>
+</body>
+</html>
